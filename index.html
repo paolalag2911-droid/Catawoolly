@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hilo Violeta | Amigurumis y Tejidos a Crochet Artesanales</title>
+<meta name="description" content="Amigurumis y tejidos a crochet hechos a mano con amor. Encargos personalizados, patrones PDF y talleres online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --purple-950:#2e1a47;
+    --purple-800:#4b2e83;
+    --purple-700:#6b3fa0;
+    --purple-600:#7e57c2;
+    --purple-500:#9575cd;
+    --purple-400:#b39ddb;
+    --purple-300:#d1c4e9;
+    --purple-200:#e6def7;
+    --purple-100:#f3edfb;
+    --pink-300:#f5c9e0;
+    --pink-200:#fbe3ef;
+    --cream:#fffaf5;
+    --white:#ffffff;
+    --ink:#3a2c52;
+    --ink-soft:#6c5c86;
+    --success:#5fb98c;
+    --danger:#e2688a;
+    --shadow-sm: 0 2px 10px rgba(107,63,160,0.10);
+    --shadow-md: 0 10px 30px rgba(107,63,160,0.16);
+    --shadow-lg: 0 20px 50px rgba(107,63,160,0.22);
+    --radius-sm: 12px;
+    --radius-md: 20px;
+    --radius-lg: 32px;
+    --font-head: 'Fredoka', 'Quicksand', sans-serif;
+    --font-body: 'Quicksand', sans-serif;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family: var(--font-body);
+    color: var(--ink);
+    background: var(--cream);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  img,svg{display:block;max-width:100%;}
+  a{text-decoration:none;color:inherit;}
+  ul{list-style:none;}
+  button{font-family:inherit;cursor:pointer;border:none;}
+  .container{
+    width:100%;
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 20px;
+  }
+  section{padding:80px 0;position:relative;}
+  h1,h2,h3,h4{font-family:var(--font-head);color:var(--purple-950);font-weight:600;}
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    background:var(--purple-100);
+    color:var(--purple-700);
+    font-weight:700;
+    font-size:0.78rem;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    padding:8px 16px;
+    border-radius:999px;
+    margin-bottom:18px;
+  }
+  .section-head{
+    text-align:center;
+    max-width:640px;
+    margin:0 auto 50px;
+  }
+  .section-head h2{font-size:clamp(1.8rem,4vw,2.5rem);margin-bottom:14px;}
+  .section-head p{color:var(--ink-soft);font-size:1.05rem;}
+
+  /* Botones */
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    padding:15px 32px;
+    border-radius:999px;
+    font-weight:700;
+    font-size:0.98rem;
+    transition:transform .25s ease, box-shadow .25s ease, background .25s ease;
+    white-space:nowrap;
+  }
+  .btn-primary{
+    background:linear-gradient(135deg,var(--purple-600),var(--purple-700));
+    color:#fff;
+    box-shadow:var(--shadow-md);
+  }
+  .btn-primary:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);}
+  .btn-outline{
+    background:#fff;
+    color:var(--purple-700);
+    border:2px solid var(--purple-300);
+  }
+  .btn-outline:hover{background:var(--purple-100);transform:translateY(-3px);}
+  .btn-block{width:100%;}
+
+  /* ===== HEADER ===== */
+  header{
+    position:fixed;
+    top:0;left:0;right:0;
+    z-index:1000;
+    background:rgba(255,250,245,0.85);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(155,117,205,0.15);
+    transition:box-shadow .3s ease, background .3s ease;
+  }
+  header.scrolled{box-shadow:0 4px 20px rgba(107,63,160,0.12);}
+  .nav-wrap{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:16px 0;
+  }
+  .logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-family:var(--font-head);
+    font-weight:700;
+    font-size:1.35rem;
+    color:var(--purple-800);
+  }
+  .logo-mark{
+    width:42px;height:42px;
+    border-radius:14px;
+    background:linear-gradient(135deg,var(--purple-400),var(--purple-700));
+    display:flex;align-items:center;justify-content:center;
+    font-size:1.3rem;
+    box-shadow:var(--shadow-sm);
+  }
+  nav.main-nav ul{
+    display:flex;
+    gap:8px;
+    align-items:center;
+  }
+  nav.main-nav a{
+    padding:10px 18px;
+    border-radius:999px;
+    font-weight:600;
+    color:var(--ink);
+    font-size:0.96rem;
+    transition:background .2s ease, color .2s ease;
+  }
+  nav.main-nav a:hover{background:var(--purple-100);color:var(--purple-700);}
+  .nav-cta{display:flex;align-items:center;gap:14px;}
+  .nav-cta .btn{padding:11px 24px;font-size:0.9rem;}
+
+  .hamburger{
+    display:none;
+    flex-direction:column;
+    gap:5px;
+    width:38px;height:38px;
+    align-items:center;
+    justify-content:center;
+    border-radius:10px;
+    background:var(--purple-100);
+  }
+  .hamburger span{
+    width:20px;height:2.5px;
+    background:var(--purple-700);
+    border-radius:2px;
+    transition:transform .3s ease, opacity .3s ease;
+  }
+  .hamburger.active span:nth-child(1){transform:translateY(7.5px) rotate(45deg);}
+  .hamburger.active span:nth-child(2){opacity:0;}
+  .hamburger.active span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg);}
+
+  /* ===== HERO ===== */
+  .hero{
+    padding:150px 0 90px;
+    background:
+      radial-gradient(circle at 85% 15%, rgba(245,201,224,0.55), transparent 45%),
+      radial-gradient(circle at 10% 90%, rgba(179,157,219,0.45), transparent 50%),
+      linear-gradient(180deg, var(--purple-100) 0%, var(--cream) 65%);
+    position:relative;
+    overflow:hidden;
+  }
+  .hero-blob{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(2px);
+    opacity:0.5;
+    z-index:0;
+  }
+  .blob1{width:180px;height:180px;background:var(--pink-300);top:10%;left:4%;animation:float 7s ease-in-out infinite;}
+  .blob2{width:120px;height:120px;background:var(--purple-300);bottom:8%;right:8%;animation:float 9s ease-in-out infinite reverse;}
+  .blob3{width:70px;height:70px;background:var(--purple-500);top:60%;left:12%;opacity:0.25;animation:float 6s ease-in-out infinite;}
+  @keyframes float{
+    0%,100%{transform:translateY(0) translateX(0);}
+    50%{transform:translateY(-22px) translateX(10px);}
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.05fr 0.95fr;
+    gap:50px;
+    align-items:center;
+    position:relative;
+    z-index:1;
+  }
+  .hero h1{
+    font-size:clamp(2.2rem,5vw,3.4rem);
+    line-height:1.15;
+    margin-bottom:20px;
+  }
+  .hero h1 span{
+    color:var(--purple-600);
+    position:relative;
+    white-space:nowrap;
+  }
+  .hero p.lead{
+    font-size:1.12rem;
+    color:var(--ink-soft);
+    max-width:520px;
+    margin-bottom:34px;
+  }
+  .hero-actions{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:40px;}
+  .hero-stats{display:flex;gap:34px;flex-wrap:wrap;}
+  .hero-stats div{display:flex;flex-direction:column;}
+  .hero-stats strong{font-family:var(--font-head);font-size:1.6rem;color:var(--purple-700);}
+  .hero-stats span{font-size:0.85rem;color:var(--ink-soft);}
+
+  .hero-visual{
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .hero-card{
+    width:100%;
+    max-width:400px;
+    aspect-ratio:1/1;
+    border-radius:var(--radius-lg);
+    background:linear-gradient(160deg,var(--purple-300),var(--purple-600));
+    box-shadow:var(--shadow-lg);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero-card::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:radial-gradient(circle at 30% 20%, rgba(255,255,255,0.35), transparent 55%);
+  }
+  .hero-emoji{font-size:7rem;filter:drop-shadow(0 12px 18px rgba(46,26,71,0.25));z-index:1;}
+  .hero-badge{
+    position:absolute;
+    bottom:-18px;
+    left:-18px;
+    background:#fff;
+    border-radius:var(--radius-md);
+    padding:16px 20px;
+    box-shadow:var(--shadow-md);
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  .hero-badge-icon{
+    width:44px;height:44px;
+    border-radius:50%;
+    background:var(--pink-200);
+    display:flex;align-items:center;justify-content:center;
+    font-size:1.3rem;
+  }
+  .hero-badge strong{display:block;font-family:var(--font-head);color:var(--purple-800);font-size:0.95rem;}
+  .hero-badge span{font-size:0.78rem;color:var(--ink-soft);}
+  .hero-badge-2{
+    position:absolute;
+    top:20px;
+    right:-14px;
+    background:#fff;
+    border-radius:999px;
+    padding:10px 18px 10px 12px;
+    box-shadow:var(--shadow-md);
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-weight:700;
+    font-size:0.85rem;
+    color:var(--purple-700);
+  }
+
+  /* ===== SERVICIOS ===== */
+  .services{background:var(--white);}
+  .services-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:24px;
+  }
+  .service-card{
+    background:var(--purple-100);
+    border-radius:var(--radius-md);
+    padding:34px 26px;
+    transition:transform .3s ease, box-shadow .3s ease, background .3s ease;
+    border:1px solid transparent;
+  }
+  .service-card:hover{
+    transform:translateY(-8px);
+    box-shadow:var(--shadow-md);
+    background:var(--white);
+    border-color:var(--purple-200);
+  }
+  .service-icon{
+    width:56px;height:56px;
+    border-radius:16px;
+    background:linear-gradient(135deg,var(--purple-400),var(--purple-600));
+    display:flex;align-items:center;justify-content:center;
+    font-size:1.6rem;
+    margin-bottom:20px;
+    box-shadow:var(--shadow-sm);
+  }
+  .service-card h3{font-size:1.15rem;margin-bottom:10px;}
+  .service-card p{color:var(--ink-soft);font-size:0.94rem;margin-bottom:16px;}
+  .service-price{
+    font-family:var(--font-head);
+    color:var(--purple-700);
+    font-weight:600;
+    font-size:0.95rem;
+  }
+
+  /* ===== SOBRE MI ===== */
+  .about{
+    background:linear-gradient(180deg,var(--cream),var(--purple-100));
+  }
+  .about-grid{
+    display:grid;
+    grid-template-columns:0.85fr 1.15fr;
+    gap:56px;
+    align-items:center;
+  }
+  .about-visual{
+    position:relative;
+  }
+  .about-photo{
+    width:100%;
+    aspect-ratio:4/5;
+    border-radius:var(--radius-lg);
+    background:linear-gradient(150deg,var(--pink-300),var(--purple-500));
+    display:flex;align-items:center;justify-content:center;
+    font-size:5.5rem;
+    box-shadow:var(--shadow-lg);
+  }
+  .about-photo-tag{
+    position:absolute;
+    bottom:-16px;
+    right:-16px;
+    background:#fff;
+    padding:14px 20px;
+    border-radius:var(--radius-md);
+    box-shadow:var(--shadow-md);
+    text-align:center;
+  }
+  .about-photo-tag strong{display:block;font-family:var(--font-head);color:var(--purple-700);font-size:1.4rem;}
+  .about-photo-tag span{font-size:0.78rem;color:var(--ink-soft);}
+  .about-text h2{font-size:clamp(1.8rem,4vw,2.4rem);margin-bottom:18px;}
+  .about-text p{color:var(--ink-soft);margin-bottom:16px;}
+  .about-list{margin-top:24px;display:grid;gap:14px;}
+  .about-list li{
+    display:flex;
+    align-items:flex-start;
+    gap:12px;
+    font-weight:600;
+    color:var(--ink);
+    font-size:0.96rem;
+  }
+  .about-list li .check{
+    flex-shrink:0;
+    width:26px;height:26px;
+    border-radius:50%;
+    background:var(--purple-600);
+    color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-size:0.8rem;
+  }
+
+  /* ===== CONTACTO ===== */
+  .contact{background:var(--white);}
+  .contact-grid{
+    display:grid;
+    grid-template-columns:0.9fr 1.1fr;
+    gap:50px;
+  }
+  .contact-info{
+    background:linear-gradient(160deg,var(--purple-700),var(--purple-950));
+    border-radius:var(--radius-lg);
+    padding:44px 36px;
+    color:#fff;
+  }
+  .contact-info h3{color:#fff;font-size:1.5rem;margin-bottom:14px;}
+  .contact-info p{color:var(--purple-200);margin-bottom:30px;font-size:0.96rem;}
+  .contact-item{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin-bottom:22px;
+  }
+  .contact-item .ic{
+    width:42px;height:42px;
+    border-radius:12px;
+    background:rgba(255,255,255,0.12);
+    display:flex;align-items:center;justify-content:center;
+    font-size:1.1rem;
+    flex-shrink:0;
+  }
+  .contact-item strong{display:block;font-size:0.92rem;}
+  .contact-item span{font-size:0.85rem;color:var(--purple-200);}
+  .social-row{display:flex;gap:10px;margin-top:30px;}
+  .social-row a{
+    width:40px;height:40px;
+    border-radius:50%;
+    background:rgba(255,255,255,0.12);
+    display:flex;align-items:center;justify-content:center;
+    transition:background .2s ease, transform .2s ease;
+  }
+  .social-row a:hover{background:rgba(255,255,255,0.28);transform:translateY(-3px);}
+
+  .contact-form{
+    background:var(--purple-100);
+    border-radius:var(--radius-lg);
+    padding:40px 36px;
+  }
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  .field{margin-bottom:18px;display:flex;flex-direction:column;gap:7px;}
+  .field label{font-weight:700;font-size:0.86rem;color:var(--purple-800);}
+  .field input,.field textarea,.field select{
+    padding:13px 16px;
+    border-radius:12px;
+    border:1.5px solid var(--purple-200);
+    background:#fff;
+    font-family:inherit;
+    font-size:0.95rem;
+    color:var(--ink);
+    transition:border-color .2s ease, box-shadow .2s ease;
+  }
+  .field input:focus,.field textarea:focus,.field select:focus{
+    outline:none;
+    border-color:var(--purple-500);
+    box-shadow:0 0 0 4px rgba(149,117,205,0.18);
+  }
+  .field textarea{resize:vertical;min-height:110px;}
+  .field .error-msg{font-size:0.78rem;color:var(--danger);min-height:16px;display:block;}
+  .field.has-error input,.field.has-error textarea,.field.has-error select{border-color:var(--danger);}
+  .form-note{font-size:0.8rem;color:var(--ink-soft);margin-top:12px;text-align:center;}
+  #formSuccess{
+    display:none;
+    align-items:center;
+    gap:12px;
+    background:#e9f8f0;
+    border:1.5px solid var(--success);
+    color:#2c7a53;
+    padding:14px 18px;
+    border-radius:12px;
+    font-weight:600;
+    font-size:0.9rem;
+    margin-bottom:18px;
+  }
+  #formSuccess.show{display:flex;}
+
+  /* ===== FOOTER ===== */
+  footer{
+    background:var(--purple-950);
+    color:var(--purple-200);
+    padding-top:64px;
+  }
+  .footer-grid{
+    display:grid;
+    grid-template-columns:1.4fr 1fr 1fr 1.2fr;
+    gap:40px;
+    padding-bottom:40px;
+    border-bottom:1px solid rgba(255,255,255,0.1);
+  }
+  .footer-brand .logo{color:#fff;margin-bottom:14px;}
+  .footer-brand p{font-size:0.9rem;color:var(--purple-300);max-width:280px;}
+  footer h4{color:#fff;font-family:var(--font-head);font-size:1rem;margin-bottom:18px;}
+  footer ul li{margin-bottom:11px;}
+  footer ul a{font-size:0.9rem;color:var(--purple-300);transition:color .2s ease;}
+  footer ul a:hover{color:#fff;}
+  .footer-bottom{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:12px;
+    padding:26px 0;
+    font-size:0.85rem;
+    color:var(--purple-400);
+  }
+  .footer-bottom a{color:var(--purple-300);}
+  .back-to-top{
+    width:38px;height:38px;
+    border-radius:50%;
+    background:rgba(255,255,255,0.1);
+    display:flex;align-items:center;justify-content:center;
+    color:#fff;
+    transition:background .2s ease, transform .2s ease;
+  }
+  .back-to-top:hover{background:var(--purple-600);transform:translateY(-3px);}
+
+  /* ===== Scroll reveal ===== */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal.visible{opacity:1;transform:translateY(0);}
+
+  /* ===== Toast (mensaje móvil de menú) ===== */
+  @media (max-width: 900px){
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-visual{order:-1;max-width:340px;margin:0 auto 20px;}
+    .about-grid{grid-template-columns:1fr;}
+    .about-visual{max-width:320px;margin:0 auto;}
+    .contact-grid{grid-template-columns:1fr;}
+    .services-grid{grid-template-columns:repeat(2,1fr);}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+  }
+
+  @media (max-width: 760px){
+    nav.main-nav{
+      position:fixed;
+      top:73px;left:0;right:0;
+      background:var(--cream);
+      flex-direction:column;
+      padding:10px 20px 26px;
+      box-shadow:var(--shadow-md);
+      transform:translateY(-130%);
+      opacity:0;
+      transition:transform .35s ease, opacity .3s ease;
+      z-index:999;
+    }
+    nav.main-nav.open{transform:translateY(0);opacity:1;}
+    nav.main-nav ul{flex-direction:column;width:100%;gap:4px;}
+    nav.main-nav a{display:block;padding:14px 16px;}
+    .nav-cta{display:none;}
+    .hamburger{display:flex;}
+    .hero{padding:120px 0 60px;}
+    .hero-actions{flex-direction:column;align-items:stretch;}
+    .hero-actions .btn{width:100%;}
+    .hero-stats{justify-content:space-between;}
+    section{padding:60px 0;}
+    .services-grid{grid-template-columns:1fr;}
+    .form-row{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr;gap:30px;}
+    .contact-info,.contact-form{padding:30px 22px;}
+  }
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <div class="container nav-wrap">
+    <a href="#inicio" class="logo">
+      <span class="logo-mark">🧶</span>
+      Hilo Violeta
+    </a>
+
+    <nav class="main-nav" id="mainNav">
+      <ul>
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#nosotros">Sobre mí</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-cta">
+      <a href="#contacto" class="btn btn-primary">Hacer un pedido</a>
+    </div>
+
+    <button class="hamburger" id="hamburgerBtn" aria-label="Abrir menú" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="hero-blob blob1"></div>
+    <div class="hero-blob blob2"></div>
+    <div class="hero-blob blob3"></div>
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">✨ Hecho a mano con amor</span>
+        <h1>Amigurumis y tejidos que <span>abrazan</span> cada historia</h1>
+        <p class="lead">Creamos muñecos amigurumi, accesorios y piezas de crochet personalizadas, tejidas a mano una por una. También compartimos patrones y talleres para que aprendas a tejer los tuyos.</p>
+        <div class="hero-actions">
+          <a href="#servicios" class="btn btn-primary">Ver servicios 🧵</a>
+          <a href="#nosotros" class="btn btn-outline">Conóceme</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>500+</strong><span>Amigurumis entregados</span></div>
+          <div><strong>4.9★</strong><span>Valoración de clientas</span></div>
+          <div><strong>7 años</strong><span>Tejiendo con cariño</span></div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-card">
+          <span class="hero-emoji">🧸</span>
+          <div class="hero-badge">
+            <span class="hero-badge-icon">💜</span>
+            <div>
+              <strong>100% artesanal</strong>
+              <span>Cada pieza es única</span>
+            </div>
+          </div>
+          <div class="hero-badge-2">🚚 Envíos a todo el país</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section class="services" id="servicios">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Nuestra oferta</span>
+        <h2>Servicios y productos</h2>
+        <p>Desde encargos únicos hasta patrones descargables, hay una opción para cada proyecto de crochet.</p>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card reveal">
+          <div class="service-icon">🐣</div>
+          <h3>Amigurumis a medida</h3>
+          <p>Muñecos tejidos personalizados según tus colores, tamaño y personaje favorito.</p>
+          <span class="service-price">Desde S/ 45</span>
+        </div>
+
+        <div class="service-card reveal">
+          <div class="service-icon">📄</div>
+          <h3>Patrones PDF</h3>
+          <p>Patrones descargables paso a paso, con fotos y abreviaturas explicadas para todos los niveles.</p>
+          <span class="service-price">Desde S/ 12</span>
+        </div>
+
+        <div class="service-card reveal">
+          <div class="service-icon">🎓</div>
+          <h3>Talleres online</h3>
+          <p>Clases en vivo o grabadas para aprender crochet desde cero o perfeccionar tu técnica.</p>
+          <span class="service-price">Desde S/ 60</span>
+        </div>
+
+        <div class="service-card reveal">
+          <div class="service-icon">🎁</div>
+          <h3>Accesorios y regalos</h3>
+          <p>Llaveros, bolsos, gorros y detalles tejidos, ideales para regalar en fechas especiales.</p>
+          <span class="service-price">Desde S/ 20</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE MI -->
+  <section class="about" id="nosotros">
+    <div class="container about-grid">
+      <div class="about-visual reveal">
+        <div class="about-photo">🧵</div>
+        <div class="about-photo-tag">
+          <strong>500+</strong>
+          <span>piezas tejidas</span>
+        </div>
+      </div>
+
+      <div class="about-text reveal">
+        <span class="eyebrow">Sobre mí</span>
+        <h2>Tejiendo cariño, puntada a puntada</h2>
+        <p>Soy tejedora autodidacta y hace más de 7 años convertí el crochet en mi pasión y mi oficio. Cada amigurumi que sale de mis manos está pensado para acompañar, coleccionar o regalar con un significado especial.</p>
+        <p>Trabajo con hilos de alta calidad, rellenos hipoalergénicos y mucho detalle en los acabados, porque creo que las cosas hechas a mano merecen ese cuidado.</p>
+        <ul class="about-list">
+          <li><span class="check">✓</span> Materiales seguros y de calidad</li>
+          <li><span class="check">✓</span> Diseños 100% personalizables</li>
+          <li><span class="check">✓</span> Envíos cuidadosamente empacados</li>
+          <li><span class="check">✓</span> Atención cercana durante todo el proceso</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section class="contact" id="contacto">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Escríbeme</span>
+        <h2>Hablemos de tu proyecto</h2>
+        <p>Cuéntame qué tienes en mente y te responderé con gusto para darle forma a tu amigurumi ideal.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-info reveal">
+          <h3>Información de contacto</h3>
+          <p>Estoy disponible para encargos, consultas sobre patrones y colaboraciones.</p>
+
+          <div class="contact-item">
+            <span class="ic">📧</span>
+            <div><strong>Correo</strong><span>hola@hilovioleta.com</span></div>
+          </div>
+          <div class="contact-item">
+            <span class="ic">📱</span>
+            <div><strong>WhatsApp</strong><span>+51 999 999 999</span></div>
+          </div>
+          <div class="contact-item">
+            <span class="ic">📍</span>
+            <div><strong>Ubicación</strong><span>Lima, Perú · Envíos nacionales</span></div>
+          </div>
+
+          <div class="social-row">
+            <a href="#" aria-label="Instagram">📷</a>
+            <a href="#" aria-label="Facebook">📘</a>
+            <a href="#" aria-label="Pinterest">📌</a>
+            <a href="#" aria-label="TikTok">🎵</a>
+          </div>
+        </div>
+
+        <form class="contact-form reveal" id="contactForm" novalidate>
+          <div id="formSuccess">✅ ¡Gracias! Tu mensaje fue enviado, te responderé muy pronto.</div>
+
+          <div class="form-row">
+            <div class="field" id="fieldName">
+              <label for="name">Nombre</label>
+              <input type="text" id="name" name="name" placeholder="Tu nombre">
+              <span class="error-msg"></span>
+            </div>
+            <div class="field" id="fieldEmail">
+              <label for="email">Correo</label>
+              <input type="email" id="email" name="email" placeholder="tu@correo.com">
+              <span class="error-msg"></span>
+            </div>
+          </div>
+
+          <div class="field" id="fieldSubject">
+            <label for="subject">Tipo de consulta</label>
+            <select id="subject" name="subject">
+              <option value="">Selecciona una opción</option>
+              <option value="encargo">Encargo personalizado</option>
+              <option value="patron">Compra de patrón</option>
+              <option value="taller">Taller / clase</option>
+              <option value="otro">Otro</option>
+            </select>
+            <span class="error-msg"></span>
+          </div>
+
+          <div class="field" id="fieldMessage">
+            <label for="message">Mensaje</label>
+            <textarea id="message" name="message" placeholder="Cuéntame sobre tu proyecto..."></textarea>
+            <span class="error-msg"></span>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Enviar mensaje 💌</button>
+          <p class="form-note">Te responderé en menos de 24 horas.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#inicio" class="logo">
+          <span class="logo-mark">🧶</span>
+          Hilo Violeta
+        </a>
+        <p>Amigurumis y tejidos a crochet hechos a mano, con hilos de calidad y mucho cariño en cada puntada.</p>
+      </div>
+
+      <div>
+        <h4>Navegación</h4>
+        <ul>
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#nosotros">Sobre mí</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Servicios</h4>
+        <ul>
+          <li><a href="#servicios">Amigurumis a medida</a></li>
+          <li><a href="#servicios">Patrones PDF</a></li>
+          <li><a href="#servicios">Talleres online</a></li>
+          <li><a href="#servicios">Accesorios</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Boletín</h4>
+        <ul>
+          <li style="color:var(--purple-300);font-size:0.9rem;">Suscríbete para recibir patrones gratis y novedades.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Hilo Violeta. Todos los derechos reservados.</span>
+      <a href="#inicio" class="back-to-top" aria-label="Volver arriba">↑</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  // Año dinámico
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Header con sombra al hacer scroll
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', function(){
+    header.classList.toggle('scrolled', window.scrollY > 12);
+  });
+
+  // Menú móvil
+  const hamburger = document.getElementById('hamburgerBtn');
+  const mainNav = document.getElementById('mainNav');
+  hamburger.addEventListener('click', function(){
+    const isOpen = mainNav.classList.toggle('open');
+    hamburger.classList.toggle('active', isOpen);
+    hamburger.setAttribute('aria-expanded', isOpen);
+  });
+  mainNav.querySelectorAll('a').forEach(function(link){
+    link.addEventListener('click', function(){
+      mainNav.classList.remove('open');
+      hamburger.classList.remove('active');
+      hamburger.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  // Revelado al hacer scroll
+  const revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window){
+    const io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting){
+          entry.target.classList.add('visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('visible'); });
+  }
+
+  // Validación del formulario de contacto
+  const form = document.getElementById('contactForm');
+  const successBox = document.getElementById('formSuccess');
+
+  function setError(fieldId, message){
+    const field = document.getElementById(fieldId);
+    field.classList.toggle('has-error', !!message);
+    field.querySelector('.error-msg').textContent = message || '';
+  }
+
+  function isValidEmail(value){
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    successBox.classList.remove('show');
+
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const subject = document.getElementById('subject').value;
+    const message = document.getElementById('message').value.trim();
+
+    let valid = true;
+
+    if (name.length < 2){
+      setError('fieldName', 'Escribe tu nombre completo.');
+      valid = false;
+    } else { setError('fieldName', ''); }
+
+    if (!isValidEmail(email)){
+      setError('fieldEmail', 'Ingresa un correo válido.');
+      valid = false;
+    } else { setError('fieldEmail', ''); }
+
+    if (!subject){
+      setError('fieldSubject', 'Selecciona un tipo de consulta.');
+      valid = false;
+    } else { setError('fieldSubject', ''); }
+
+    if (message.length < 10){
+      setError('fieldMessage', 'Cuéntame un poco más (mínimo 10 caracteres).');
+      valid = false;
+    } else { setError('fieldMessage', ''); }
+
+    if (!valid) return;
+
+    // Simulación de envío (sin backend conectado)
+    successBox.classList.add('show');
+    form.reset();
+    successBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+
+})();
+</script>
+
+</body>
+</html>
